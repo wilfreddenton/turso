@@ -290,10 +290,15 @@ impl Database {
         crate::time::register_extension(&mut ext_api);
         #[cfg(feature = "percentile")]
         crate::percentile::register_extension(&mut ext_api);
+        #[cfg(not(feature = "regexp_full"))]
         crate::regexp::register_extension(&mut ext_api);
         #[cfg(feature = "crypto")]
         unsafe {
             let _ = limbo_crypto::register_extension_static(&mut ext_api);
+        }
+        #[cfg(feature = "regexp_full")]
+        unsafe {
+            let _ = limbo_regexp::register_extension_static(&mut ext_api);
         }
         #[cfg(feature = "fs")]
         {

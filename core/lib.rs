@@ -70,6 +70,10 @@ mod percentile;
 mod pragma;
 mod progress;
 mod pseudo;
+// `regexp_full` swaps in `limbo_regexp` which exports the same `regexp`
+// C symbol as `core::regexp`. Skip compiling the in-core module to avoid
+// a duplicate-symbol linker error.
+#[cfg(not(feature = "regexp_full"))]
 mod regexp;
 #[cfg(feature = "series")]
 mod series;
