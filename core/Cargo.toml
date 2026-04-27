@@ -42,6 +42,7 @@ fts = ["dep:tantivy"]
 codspeed = ["bench"]
 optimizer_params = ["serde", "dep:serde_json"]
 crypto = ["dep:limbo_crypto"]
+regexp_full = ["dep:limbo_regexp"]
 
 [target.'cfg(target_os = "windows")'.dependencies]
 windows-sys = { version = "0.61.2", features = [
@@ -95,6 +96,7 @@ serde_json = { workspace = true, optional = true }
 pastey = "0.2.1"
 uuid = { version = "1.11.0", features = ["v4", "v5", "v7"], optional = true }
 limbo_crypto = { path = "../extensions/crypto", features = ["static"], optional = true }
+limbo_regexp = { path = "../extensions/regexp", features = ["static"], optional = true }
 tempfile = { workspace = true }
 pack1 = { version = "1.0.0", features = ["bytemuck"] }
 bytemuck = "1.23.1"
