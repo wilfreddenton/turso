@@ -291,6 +291,10 @@ impl Database {
         #[cfg(feature = "percentile")]
         crate::percentile::register_extension(&mut ext_api);
         crate::regexp::register_extension(&mut ext_api);
+        #[cfg(feature = "crypto")]
+        unsafe {
+            let _ = limbo_crypto::register_extension_static(&mut ext_api);
+        }
         #[cfg(feature = "fs")]
         {
             let vfslist = add_builtin_vfs_extensions(Some(ext_api)).map_err(|e| e.to_string())?;
